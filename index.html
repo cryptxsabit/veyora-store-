@@ -3,105 +3,225 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VEYORA | Fashion & Lifestyle</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VEYORA | Electronics & Home Living</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f8f7f4;color:#222}
-header{background:#172c45;color:white;padding:22px 15px;text-align:center}
-.logo{font-size:30px;letter-spacing:5px;font-weight:bold}
-header p{font-size:11px;letter-spacing:2px;color:#d8c49d;margin-top:8px}
-nav{display:flex;justify-content:center;gap:22px;padding:15px;background:white}
-nav a{color:#172c45;text-decoration:none;font-weight:bold;font-size:14px}
+body{font-family:Arial,sans-serif;background:#f7f7f5;color:#172c45}
+header{background:#172c45;color:white;text-align:center;padding:25px 12px}
+.logo{font-size:34px;letter-spacing:6px;font-weight:bold}
+header p{color:#d6c39b;letter-spacing:3px;font-size:11px;margin-top:8px}
+nav{background:white;display:flex;justify-content:center;gap:22px;padding:16px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #ddd}
+nav a{color:#172c45;text-decoration:none;font-weight:bold}
 .hero{background:#172c45;color:white;text-align:center;padding:65px 15px}
-.hero h1{font-size:32px;margin-bottom:12px}
-.hero p{color:#ddd;margin-bottom:22px}
-.btn{background:#c7a66c;color:#172c45;padding:12px 24px;border:0;border-radius:3px;font-weight:bold;cursor:pointer}
-section{padding:30px 15px}
-h2{text-align:center;color:#172c45;margin-bottom:24px}
-.categories,.products{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;max-width:850px;margin:auto}
-.category,.product{background:white;padding:12px;text-align:center;border-radius:7px}
-.category{padding:25px 8px;font-weight:bold;color:#172c45}
-.product img{width:100%;height:145px;object-fit:cover;border-radius:5px}
-.product h3{font-size:15px;margin:10px 0}
-.price{font-weight:bold;color:#9a7134;margin:8px}
-.product button{width:100%;padding:10px;background:#172c45;color:white;border:0;border-radius:4px}
-#cart{background:white;padding:20px;max-width:500px;margin:20px auto;border-radius:8px}
-#cartItems{padding:12px 0}
-footer{background:#172c45;color:white;text-align:center;padding:25px;font-size:13px}
-@media(min-width:650px){.categories,.products{grid-template-columns:repeat(3,1fr)}.hero h1{font-size:45px}}
+.hero h1{font-size:35px;margin-bottom:15px}
+.hero p{color:#ddd;margin-bottom:25px}
+.btn{background:#c7a66c;color:#172c45;border:0;padding:13px 22px;border-radius:5px;font-weight:bold;cursor:pointer}
+section{padding:35px 15px;max-width:1100px;margin:auto}
+h2{text-align:center;margin-bottom:25px;font-size:27px}
+.categories,.products{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.category,.product{background:white;border-radius:10px;padding:15px;text-align:center}
+.category{padding:28px 8px;font-size:18px;font-weight:bold;cursor:pointer}
+.product img{width:100%;height:145px;object-fit:cover;border-radius:7px}
+.product h3{font-size:16px;margin:12px 0}
+.price{font-weight:bold;color:#b18b4e;margin:10px}
+.product button{width:100%;margin-top:8px}
+.search{width:100%;padding:13px;border:1px solid #ccc;border-radius:7px;margin-bottom:20px;font-size:16px}
+.product button:active,.btn:active{opacity:.8}
+.cartbox,.checkout{background:white;padding:20px;border-radius:10px;margin-top:20px}
+.cartline{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #eee}
+input,textarea{width:100%;padding:13px;margin:8px 0;border:1px solid #ccc;border-radius:6px;font-size:15px}
+footer{background:#172c45;color:white;text-align:center;padding:30px;margin-top:30px}
+.small{color:#777;font-size:13px}
+@media(max-width:600px){
+.categories,.products{grid-template-columns:repeat(2,1fr)}
+.hero h1{font-size:28px}
+nav{gap:13px;font-size:13px;flex-wrap:wrap}
+.product{padding:10px}
+}
 </style>
 </head>
 <body>
+
 <header>
 <div class="logo">VEYORA</div>
-<p>FASHION • HOME • LIFESTYLE</p>
+<p>ELECTRONICS • HOME DECOR • KITCHEN</p>
 </header>
+
 <nav>
 <a href="#home">Home</a>
 <a href="#categories">Categories</a>
 <a href="#products">Products</a>
-<a href="#cart">Cart 🛒</a>
+<a href="#cart">Cart 🛒 (<span id="count">0</span>)</a>
 </nav>
+
 <div class="hero" id="home">
-<h1>Elevate Your Everyday.</h1>
-<p>Discover your favourite fashion and lifestyle products.</p>
-<a href="#products"><button class="btn">SHOP NOW</button></a>
+<h1>Upgrade Your Everyday.</h1>
+<p>Discover Smart Gadgets & Beautiful Home Essentials.</p>
+<button class="btn" onclick="document.getElementById('products').scrollIntoView()">SHOP NOW</button>
 </div>
+
 <section id="categories">
-<h2>Shop by Category</h2>
+<h2>Shop By Category</h2>
 <div class="categories">
-<div class="category">👗<br><br>Fashion</div>
-<div class="category">🏠<br><br>Home & Kitchen</div>
+<div class="category" onclick="filterCategory('Electronics')">🔌<br><br>Electronics</div>
+<div class="category" onclick="filterCategory('Home Decor')">🏡<br><br>Home Decor</div>
+<div class="category" onclick="filterCategory('Kitchen')">🍳<br><br>Kitchen Essentials</div>
 </div>
 </section>
+
 <section id="products">
-<h2>Featured Products</h2>
+<h2>Our Products</h2>
+<input class="search" id="search" placeholder="Search products..." oninput="renderProducts()">
 <div class="products" id="productList"></div>
 </section>
-<div id="cart">
-<h2>Your Shopping Cart</h2>
+
+<section id="cart">
+<h2>Shopping Cart</h2>
+<div class="cartbox">
 <div id="cartItems">Your cart is empty.</div>
-<h3 id="total">Total: ₹0</h3>
-<br>
-<button class="btn" onclick="checkout()">Checkout – COD</button>
+<h3 style="margin-top:18px">Total: ₹<span id="total">0</span></h3>
+<button class="btn" style="width:100%;margin-top:15px" onclick="showCheckout()">Proceed to Checkout</button>
 </div>
+
+<div class="checkout" id="checkout" style="display:none">
+<h2>Delivery Details</h2>
+<form id="orderForm">
+<input id="customer" placeholder="Your Full Name" required>
+<input id="phone" type="tel" placeholder="Mobile Number" pattern="[0-9]{10}" maxlength="10" required>
+<textarea id="address" placeholder="Full Delivery Address with PIN Code" required></textarea>
+<p><b>Payment Method: Cash on Delivery (COD)</b></p>
+<p class="small">Pay when your order is delivered.</p>
+<button class="btn" style="width:100%" type="submit">PLACE COD ORDER</button>
+</form>
+<p id="message" style="margin-top:15px"></p>
+</div>
+</section>
+
 <footer>
-<h3>VEYORA</h3>
-<p>Fashion • Home • Lifestyle</p>
-<p style="margin-top:12px">© 2026 VEYORA. All Rights Reserved.</p>
+<h2>VEYORA</h2>
+<p>Electronics • Home Decor • Kitchen Essentials</p>
+<p style="margin-top:12px">Serving West Bengal & All India</p>
+<p class="small" style="margin-top:15px;color:#ddd">© 2026 VEYORA. All Rights Reserved.</p>
 </footer>
+
 <script>
-const products=[
-{name:"Stylish Women's Kurti",price:499,category:"Fashion",emoji:"👗"},
-{name:"Fashion Handbag",price:399,category:"Fashion",emoji:"👜"},
-{name:"Elegant Jewellery",price:199,category:"Fashion",emoji:"💍"},
-{name:"Kitchen Organizer",price:299,category:"Home",emoji:"🏠"},
-{name:"Vegetable Cutter",price:249,category:"Home",emoji:"🥗"},
-{name:"Storage Box",price:199,category:"Home",emoji:"📦"}
+// SUPABASE CONFIGURATION
+const SUPABASE_URL = "https://jlevquykjvazayrfdkzd.supabase.co";
+const SUPABASE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+
+// PRODUCT CATALOGUE
+const products = [
+{id:1,name:"Wireless Bluetooth Earbuds",category:"Electronics",price:499,image:"https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=500"},
+{id:2,name:"Smart LED Table Lamp",category:"Home Decor",price:599,image:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=500"},
+{id:3,name:"Kitchen Storage Organizer",category:"Kitchen",price:349,image:"https://images.unsplash.com/photo-1556911220-bff31c812dba?w=500"},
+{id:4,name:"Modern Wall Decor",category:"Home Decor",price:449,image:"https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=500"},
+{id:5,name:"Mobile Stand",category:"Electronics",price:199,image:"https://images.unsplash.com/photo-1586953208448-b95a79798f07?w=500"},
+{id:6,name:"Kitchen Utensil Set",category:"Kitchen",price:399,image:"https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=500"}
 ];
+
 let cart=[];
-const list=document.getElementById("productList");
-products.forEach((p,i)=>{
-list.innerHTML+=`<div class="product">
-<div style="font-size:65px;padding:20px">${p.emoji}</div>
-<h3>${p.name}</h3>
-<div class="price">₹${p.price}</div>
-<button onclick="addCart(${i})">ADD TO CART</button>
-</div>`;
+let activeCategory="All";
+
+function renderProducts(){
+ const search=document.getElementById("search").value.toLowerCase();
+ const list=products.filter(p=>
+ (activeCategory==="All"||p.category===activeCategory)&&
+ p.name.toLowerCase().includes(search));
+ document.getElementById("productList").innerHTML=list.map(p=>`
+ <div class="product">
+ <img src="${p.image}" alt="${p.name}" onerror="this.style.display='none'">
+ <h3>${p.name}</h3>
+ <div class="price">₹${p.price}</div>
+ <button class="btn" onclick="addToCart(${p.id})">ADD TO CART</button>
+ </div>`).join("");
+}
+function filterCategory(category){
+ activeCategory=category;
+ renderProducts();
+ document.getElementById("products").scrollIntoView();
+}
+function addToCart(id){
+ const item=cart.find(p=>p.id===id);
+ if(item)item.qty++;
+ else cart.push({...products.find(p=>p.id===id),qty:1});
+ renderCart();
+}
+function renderCart(){
+ document.getElementById("count").innerText=cart.reduce((s,p)=>s+p.qty,0);
+ document.getElementById("total").innerText=cart.reduce((s,p)=>s+p.price*p.qty,0);
+ document.getElementById("cartItems").innerHTML=cart.length?cart.map(p=>`
+ <div class="cartline">
+ <span>${p.name} × ${p.qty}</span>
+ <span>₹${p.price*p.qty}
+ <button onclick="removeItem(${p.id})">❌</button></span>
+ </div>`).join(""):"Your cart is empty.";
+}
+function removeItem(id){
+ cart=cart.filter(p=>p.id!==id);
+ renderCart();
+}
+function showCheckout(){
+ if(!cart.length){alert("Please add a product first!");return;}
+ document.getElementById("checkout").style.display="block";
+ document.getElementById("checkout").scrollIntoView();
+}
+
+// PLACE ORDER
+document.getElementById("orderForm").addEventListener("submit",async function(e){
+ e.preventDefault();
+ if(!cart.length){alert("Your cart is empty!");return;}
+
+ const key=SUPABASE_KEY;
+ if(key==="PASTE_YOUR_PUBLISHABLE_KEY_HERE"){
+ alert("Please add your Supabase Publishable Key first.");
+ return;
+ }
+
+ const order={
+ customer_name:document.getElementById("customer").value,
+ phone:document.getElementById("phone").value,
+ address:document.getElementById("address").value,
+ items:cart.map(p=>({product_id:p.id,name:p.name,quantity:p.qty,price:p.price})),
+ total:cart.reduce((s,p)=>s+p.price*p.qty,0),
+ payment_method:"COD",
+ status:"Pending"
+ };
+
+ const message=document.getElementById("message");
+ const button=this.querySelector("button[type=submit]");
+ button.disabled=true;
+ button.innerText="PLACING ORDER...";
+
+ try{
+ const response=await fetch(SUPABASE_URL+"/rest/v1/orders",{
+ method:"POST",
+ headers:{
+ "Content-Type":"application/json",
+ "apikey":key,
+ "Authorization":"Bearer "+key,
+ "Prefer":"return=minimal"
+ },
+ body:JSON.stringify(order)
+ });
+ if(!response.ok)throw new Error(await response.text());
+ message.innerText="✅ Order placed successfully! Thank you for shopping with VEYORA.";
+ message.style.color="green";
+ cart=[];
+ renderCart();
+ this.reset();
+ }catch(error){
+ message.innerText="Order failed. Please check your database settings and try again.";
+ message.style.color="red";
+ console.error(error);
+ }finally{
+ button.disabled=false;
+ button.innerText="PLACE COD ORDER";
+ }
 });
-function addCart(i){cart.push(products[i]);updateCart();}
-function updateCart(){
-document.getElementById("cartItems").innerHTML=cart.length?
-cart.map((p,i)=>`${p.name} - ₹${p.price} <button onclick="removeItem(${i})">Remove</button>`).join("<hr>"):
-"Your cart is empty.";
-document.getElementById("total").innerText="Total: ₹"+cart.reduce((s,p)=>s+p.price,0);
-}
-function removeItem(i){cart.splice(i,1);updateCart();}
-function checkout(){
-if(!cart.length){alert("Please add products first.");return;}
-alert("Checkout demo only. Real COD order system will be connected in the next step.");
-}
+
+renderProducts();
+renderCart();
 </script>
 </body>
 </html>
